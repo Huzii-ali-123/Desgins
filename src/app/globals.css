@@ -3,25 +3,138 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 200, 200, 0.7);
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* Pop Art Benday Dots Pattern */
+.bg-pop-dots {
+  background-image: radial-gradient(#0047FF 20%, transparent 21%);
+  background-size: 16px 16px;
+  background-position: 0 0;
+}
+.bg-pop-dots-red {
+  background-image: radial-gradient(#E60000 22%, transparent 23%);
+  background-size: 14px 14px;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Lined Notebook Paper for Handwritten Movement */
+.bg-notebook-lines {
+  background-color: #FAF9F6;
+  background-image: linear-gradient(#D6E4FF 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+
+/* Graph Paper for Swiss / Handwritten */
+.bg-graph-paper {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Sci-fi HUD scanline overlay */
+.futuristic-scanline {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 240, 255, 0.08) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Chromatic aberration for Cyberpunk */
+.chromatic-glow {
+  text-shadow: 
+    -2px 0 #00F0FF,
+    2px 0 #FF0055,
+    0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* Claymorphism shadow presets */
+.clay-card {
+  box-shadow: 
+    14px 14px 28px #b9aee2,
+    -14px -14px 28px #ffffff,
+    inset 3px 3px 6px rgba(255, 255, 255, 0.8),
+    inset -3px -3px 6px rgba(76, 29, 149, 0.12);
+}
+
+.clay-button {
+  box-shadow: 
+    6px 6px 14px #b9aee2,
+    -6px -6px 14px #ffffff,
+    inset 2px 2px 4px rgba(255, 255, 255, 0.9),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.clay-button:active {
+  box-shadow: 
+    inset 4px 4px 8px #b4a7df,
+    inset -4px -4px 8px #ffffff;
+}
+
+/* Y2K Chrome gradient text */
+.text-chrome {
+  background: linear-gradient(
+    180deg, 
+    #FFFFFF 0%, 
+    #E2E8F0 25%, 
+    #94A3B8 50%, 
+    #CBD5E1 51%, 
+    #FFFFFF 85%, 
+    #64748B 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Wobbly border radius for Handwritten */
+.wobbly-box {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* Cut corners for Futuristic / Cyberpunk */
+.cut-corners-lg {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.cut-corners-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* Torn paper edge mask simulation */
+.torn-paper {
+  clip-path: polygon(
+    0% 2px, 5% 0px, 10% 3px, 15% 1px, 20% 4px, 25% 0px, 30% 3px, 35% 1px, 40% 4px, 45% 0px, 50% 3px, 55% 1px, 60% 4px, 65% 0px, 70% 3px, 75% 1px, 80% 4px, 85% 0px, 90% 3px, 95% 1px, 100% 2px,
+    99% 98%, 95% 100%, 90% 97%, 85% 99%, 80% 96%, 75% 100%, 70% 97%, 65% 99%, 60% 96%, 55% 100%, 50% 97%, 45% 99%, 40% 96%, 35% 100%, 30% 97%, 25% 99%, 20% 96%, 15% 100%, 10% 97%, 5% 99%, 0% 98%
+  );
+}
+
+/* 8-bit crisp pixel rendering */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Scotch tape aesthetic */
+.scotch-tape {
+  background: rgba(254, 252, 232, 0.65);
+  backdrop-filter: blur(1px);
+  border-left: 2px dashed rgba(200, 190, 160, 0.4);
+  border-right: 2px dashed rgba(200, 190, 160, 0.4);
 }
