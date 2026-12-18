@@ -13,7 +13,47 @@ export default function Home() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"stage" | "feed">("stage");
+  const [copiedSpecsIndex, setCopiedSpecsIndex] = useState<number | null>(null);
   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const handleCopySpecs = async (index: number) => {
+    const movement = MOVEMENTS[index];
+    const text = [
+      movement.name,
+      `${movement.number} // SPECIFICATION`,
+      movement.era,
+      `“${movement.manifesto}”`,
+      "COLOR PALETTE",
+      ...movement.palette.map((color) => `${color.name}: ${color.hex} — ${color.role}`),
+      "TYPOGRAPHY PAIRING",
+      `HEADING: ${movement.typography.heading}`,
+      `BODY: ${movement.typography.body}`,
+      movement.typography.specimen,
+      "CORE CSS RULES",
+      ...movement.cssTokens.keyRules,
+      "DROP-IN CSS SNIPPET",
+      movement.cssTokens.copySnippet,
+      movement.widgetTitle,
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    setCopiedSpecsIndex(index);
+    window.setTimeout(() => {
+      setCopiedSpecsIndex((current) => (current === index ? null : current));
+    }, 2000);
+  };
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % MOVEMENTS.length);
@@ -78,9 +118,15 @@ export default function Home() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.02 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full min-h-screen flex flex-col justify-center"
+              className="relative w-full min-h-screen flex flex-col justify-center"
             >
               <ActiveComponent onOpenInspector={() => setIsInspectorOpen(true)} />
+              <button
+                onClick={() => handleCopySpecs(currentIndex)}
+                className="absolute right-4 bottom-4 z-20 rounded bg-black/80 px-2.5 py-1 text-[11px] font-medium text-white/90 border border-white/30"
+              >
+                {copiedSpecsIndex === currentIndex ? "Copied!" : "Copy Specs"}
+              </button>
             </motion.div>
           </AnimatePresence>
 
@@ -105,6 +151,12 @@ export default function Home() {
               className="w-full min-h-screen relative border-b border-black/20"
             >
               <Comp onOpenInspector={() => setIsInspectorOpen(true)} />
+              <button
+                onClick={() => handleCopySpecs(idx)}
+                className="absolute right-4 bottom-4 z-20 rounded bg-black/80 px-2.5 py-1 text-[11px] font-medium text-white/90 border border-white/30"
+              >
+                {copiedSpecsIndex === idx ? "Copied!" : "Copy Specs"}
+              </button>
             </div>
           ))}
         </div>
